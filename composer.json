@@ -1,0 +1,53 @@
+{
+    "name": "pstoute/laravel-keywords-database",
+    "description": "Laravel package for centralized keyword database architecture across multiple applications. Share keyword data, SERP results, and research across your SEO tools.",
+    "keywords": ["laravel", "seo", "keywords", "serp", "rank-tracking", "keyword-research", "dataforseo"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Paul Stoute",
+            "email": "paul@stoute.com"
+        }
+    ],
+    "homepage": "https://github.com/pstoute/laravel-keywords-database",
+    "support": {
+        "issues": "https://github.com/pstoute/laravel-keywords-database/issues",
+        "source": "https://github.com/pstoute/laravel-keywords-database"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/database": "^11.0|^12.0",
+        "illuminate/support": "^11.0|^12.0",
+        "illuminate/console": "^11.0|^12.0",
+        "illuminate/config": "^11.0|^12.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0",
+        "phpunit/phpunit": "^10.0|^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Pstoute\\KeywordsDatabase\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Pstoute\\KeywordsDatabase\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Pstoute\\KeywordsDatabase\\KeywordsDatabaseServiceProvider"
+            ],
+            "aliases": {
+                "KeywordsDatabase": "Pstoute\\KeywordsDatabase\\Facades\\KeywordsDatabase"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
