@@ -130,7 +130,7 @@ class SharedKeyword extends Model
                 ->first();
         }
 
-        $cacheKey = config('laravel-keywords-database.cache.prefix', 'shared_keyword:') . md5($keyword . $source);
+        $cacheKey = config('laravel-keywords-database.cache.prefix', 'keyword:') . md5($keyword . $source);
         $ttl = config('laravel-keywords-database.cache.ttl', 86400);
 
         return Cache::remember($cacheKey, $ttl, function () use ($keyword, $source) {
@@ -241,7 +241,7 @@ class SharedKeyword extends Model
      */
     public function clearCache(): void
     {
-        $cacheKey = config('laravel-keywords-database.cache.prefix', 'shared_keyword:') . md5($this->keyword . $this->source);
+        $cacheKey = config('laravel-keywords-database.cache.prefix', 'keyword:') . md5($this->keyword . $this->source);
         Cache::forget($cacheKey);
     }
 
