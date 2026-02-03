@@ -149,6 +149,53 @@ class SharedKeyword extends Model
     }
 
     /**
+     * Alias for getLocationMetrics for backward compatibility.
+     */
+    public function metricsForLocation(int $locationId): ?KeywordLocationMetrics
+    {
+        return $this->getLocationMetrics($locationId);
+    }
+
+    /**
+     * Get or create metrics for a specific location.
+     */
+    public function getOrCreateMetricsForLocation(int $locationId): KeywordLocationMetrics
+    {
+        return KeywordLocationMetrics::firstOrCreate(
+            [
+                'keyword_id' => $this->id,
+                'location_id' => $locationId,
+            ],
+            [
+                'keyword_id' => $this->id,
+                'location_id' => $locationId,
+            ]
+        );
+    }
+
+    /**
+     * Check if this keyword has metrics for a specific location.
+     */
+    public function hasMetricsForLocation(int $locationId): bool
+    {
+        return $this->locationMetrics()->where('location_id', $locationId)->exists();
+    }
+
+    /**
+     * Check if metrics need refresh for a location.
+     */
+    public function needsMetricsRefreshForLocation(int $locationId): bool
+    {
+        $metrics = $this->metricsForLocation($locationId);
+
+        if (!$metrics) {
+            return true;
+        }
+
+        return $metrics->isStale();
+    }
+
+    /**
      * Calculate the dominant search intent.
      */
     public function getDominantIntent(): ?string
